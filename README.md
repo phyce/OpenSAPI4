@@ -15,7 +15,7 @@ Running them today is hard. You need 25-year-old 32-bit installers on Windows, o
 | Microsoft voices | Done: all 19 voices, every tag, event and setting |
 | Command-line tools, HTTP and stream modes | Done |
 | Releases for Windows, Linux and macOS | Done: [v0.1.0](https://github.com/phyce/OpenSAPI4/releases/tag/v0.1.0) |
-| L&H TruVoice voices | Done: all 10 voices, every tag, event and setting, in the command-line tools and the Go package. Next: the address, e-mail and spreadsheet contexts (`\Ctx=`) |
+| L&H TruVoice voices | Done: all 10 voices, every tag, event and setting, in the command-line tools and the Go package. The spreadsheet context (`\Ctx=`) is done too. Next: the address and e-mail contexts |
 | AT&T FlexTalk voices | Planned |
 
 The Microsoft engine is checked against the original on more than 40,000 cases, and TruVoice's on thousands of recorded runs of the whole engine and every stage inside it; both are identical in every sample and event. Details are in [docs/plan.md](docs/plan.md).
@@ -69,6 +69,15 @@ Everything is in [docs/command-line.md](docs/command-line.md).
 ## The voice data
 
 The engines need the voices' data: the recorded speech, the pronunciation rules and the dictionaries, and for TruVoice the tables of its synthesizer and rules. They read them from data packs converted from the original voices' files ([docs/whistler/datapack.md](docs/whistler/datapack.md), [docs/truvoice/datapack.md](docs/truvoice/datapack.md)). The data packs aren't in this repository and are never compiled into the program; they come with the release downloads as the `voices` folder, with a `microsoft` and a `truvoice` folder.
+
+To run the programs from the source, unpack `opensapi4-voices` from the [latest release](https://github.com/phyce/OpenSAPI4/releases/latest) and set `OPENSAPI4_VOICES` to its `voices` folder:
+
+```sh
+export OPENSAPI4_VOICES=/path/to/voices
+go run ./cmd/opensapi4 speak -voice Sam -output hello.wav "Hello, I am Microsoft Sam."
+```
+
+The voice data of v0.2.0 works too. It has no `preformatter.json`, so TruVoice then speaks texts in its spreadsheet context (`\Ctx="Spreadsheet"\`) as they are written.
 
 ## Using it from Go
 

@@ -89,6 +89,7 @@ type Converter struct {
 	pronunciationCount uint32
 }
 
+// New makes the converter of an engine. preFormatter is nil when the data pack has none.
 func New(tables *datapack.Text, modes *datapack.Modes, preFormatter *datapack.PreFormatter, process *Process, voice int32,
 	defaults Defaults) *Converter {
 	return &Converter{tables: tables, modes: modes, preFormatter: preFormatter, process: process, WideOffsets: true, Voice: voice,

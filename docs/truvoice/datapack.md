@@ -256,6 +256,8 @@ Each symbol of `visuals` is a printable ASCII character, listed once, with an IP
 
 ## 15. `preformatter.json`
 
+The voice data of v0.2.0 has no such file, and a pack whose manifest doesn't list it loads all the same: a text in the spreadsheet context is then spoken as it is, as v0.2.0 speaks it. A listed file that is missing or damaged fails to load, as any other.
+
 | Field | Values | Meaning |
 |---|---|---|
 | `spreadsheet` | Object | The words the pre-formatter writes in the spreadsheet context ([preformatter.md](preformatter.md) §2), below |

@@ -3,6 +3,7 @@ package datapack
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path"
@@ -14,6 +15,10 @@ const (
 	Format        = "opensapi4-truvoice"
 	FormatVersion = 1
 )
+
+// ErrNotListed is the error of loading a file that the pack's manifest doesn't list, as in a pack from before the
+// format had that file. A file that is listed but missing or damaged gives another error.
+var ErrNotListed = errors.New("not in the manifest")
 
 type Manifest struct {
 	Format        string            `json:"format"`
@@ -49,7 +54,7 @@ func Open(rootPath string) (*Pack, error) {
 
 func (pack *Pack) readFile(name string) ([]byte, error) {
 	if _, listed := pack.Manifest.Files[name]; !listed {
-		return nil, fmt.Errorf("data pack file %s is not in the manifest", name)
+		return nil, fmt.Errorf("data pack file %s is %w", name, ErrNotListed)
 	}
 	if !filepath.IsLocal(filepath.FromSlash(name)) || path.Clean(name) != name {
 		return nil, fmt.Errorf("data pack file name %s is not a plain relative path", name)

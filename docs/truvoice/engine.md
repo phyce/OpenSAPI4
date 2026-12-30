@@ -121,7 +121,7 @@ The context lasts from text to text, and a new engine has none. A segment of tex
 
 Without the tagged flags, text in the address, e-mail or spreadsheet context goes through the same two steps as one segment.
 
-The **pre-formatter** reads addresses, e-mail and spreadsheets: about 300 KB of the original's code, reached only in these contexts. The spreadsheet context's is ported ([preformatter.md](preformatter.md)). The address and e-mail contexts' isn't, so the port writes a segment as it is in these contexts, which is right for an empty one. Even a segment of one space shows the difference: the original writes it as CR CR LF.
+The **pre-formatter** reads addresses, e-mail and spreadsheets: about 300 KB of the original's code, reached only in these contexts. The spreadsheet context's is ported ([preformatter.md](preformatter.md)); with a data pack from before it ([datapack.md](datapack.md) §15), the port writes the segment as it is. The address and e-mail contexts' isn't, so the port writes a segment as it is in these contexts, which is right for an empty one. Even a segment of one space shows the difference: the original writes it as CR CR LF.
 
 ### 1.5 IPA
 

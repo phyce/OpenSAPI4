@@ -51,6 +51,8 @@ type Data struct {
 	userLexicon *lexicon.Lexicon
 }
 
+// Load loads the tables of a data pack. A pack without the pre-formatter's words, such as v0.2.0's, loads too: its
+// engines leave texts in the spreadsheet context as they are.
 func Load(pack *datapack.Pack) (*Data, error) {
 	data := &Data{process: text.NewProcess(), shared: new(prosody.Shared)}
 	var err error
@@ -66,7 +68,11 @@ func Load(pack *datapack.Pack) (*Data, error) {
 		func() { data.dictionary, err = pack.LoadDictionary() },
 		func() { data.prosody, err = pack.LoadProsody() },
 		func() { data.text, err = pack.LoadText() },
-		func() { data.preFormatter, err = pack.LoadPreFormatter() },
+		func() {
+			if data.preFormatter, err = pack.LoadPreFormatter(); errors.Is(err, datapack.ErrNotListed) {
+				err = nil
+			}
+		},
 		func() { data.engine, err = pack.LoadEngine() },
 	}
 	for _, load := range loads {
